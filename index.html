@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORGE FITNESS — Entrena en Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0d;--surface:#101015;--card:#161620;--card-h:#1d1d28;
+  --b1:#22222e;--b2:#2e2e3e;--b3:#3a3a50;
+  --acc:#ff4500;--acc-d:rgba(255,69,0,.14);
+  --lime:#c8ff00;--lime-d:rgba(200,255,0,.11);
+  --pull:#29b6f6;--pull-d:rgba(41,182,246,.12);
+  --legs:#69f0ae;--legs-d:rgba(105,240,174,.11);
+  --pink:#e91e63;--purp:#ce93d8;
+  --txt:#ececf4;--tm:#8080a0;--td:#2e2e42;
+  --ff-d:'Bebas Neue',cursive;
+  --ff-c:'Barlow Condensed',sans-serif;
+  --ff-b:'Barlow',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--ff-b);line-height:1.55;overflow-x:hidden}
+
+/* ─── NAV ──────────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,13,.92);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--b1);
+  display:flex;align-items:center;gap:1.5rem;
+  padding:0 1.5rem;height:60px;
+}
+.nav-logo{
+  font-family:var(--ff-d);font-size:1.85rem;letter-spacing:4px;
+  color:var(--acc);flex-shrink:0;line-height:1;
+}
+.nav-logo small{
+  display:block;font-family:var(--ff-c);font-size:.55rem;
+  color:var(--tm);letter-spacing:3px;margin-top:-4px;
+}
+.nav-tabs{display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-tabs::-webkit-scrollbar{display:none}
+.nav-btn{
+  background:none;border:1px solid var(--b1);color:var(--tm);
+  font-family:var(--ff-c);font-weight:700;font-size:.78rem;letter-spacing:1px;
+  text-transform:uppercase;padding:.38rem .9rem;border-radius:6px;
+  cursor:pointer;transition:all .18s;white-space:nowrap;
+}
+.nav-btn:hover{color:var(--txt);border-color:var(--b2)}
+.nav-btn.active{background:var(--acc);border-color:var(--acc);color:#fff}
+.nav-btn.nut.active{background:var(--lime);border-color:var(--lime);color:#000}
+
+/* ─── HERO ─────────────────────────────── */
+.hero{
+  position:relative;padding:4.5rem 1.5rem 3.5rem;
+  border-bottom:1px solid var(--b1);overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;top:-80px;right:-120px;
+  width:500px;height:500px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,69,0,.07) 0%,transparent 68%);
+  pointer-events:none;
+}
+.hero-in{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+}
+.hero-eye{
+  font-family:var(--ff-c);font-size:.72rem;letter-spacing:4px;
+  color:var(--acc);text-transform:uppercase;
+  display:flex;align-items:center;gap:.6rem;margin-bottom:.9rem;
+}
+.hero-eye::before{content:'';width:28px;height:2px;background:var(--acc)}
+.hero-h1{
+  font-family:var(--ff-d);
+  font-size:clamp(3.2rem,7.5vw,6.5rem);
+  line-height:.92;letter-spacing:2px;margin-bottom:1.2rem;
+}
+.hero-h1 .a{color:var(--acc)}
+.hero-h1 .m{color:var(--tm)}
+.hero-desc{color:var(--tm);font-size:.92rem;max-width:380px;line-height:1.75;margin-bottom:1.8rem}
+.hero-stats{display:flex;gap:1.8rem}
+.h-stat .n{
+  font-family:var(--ff-d);font-size:2.4rem;
+  color:var(--lime);line-height:1;display:block;
+}
+.h-stat .l{
+  font-family:var(--ff-c);font-size:.68rem;
+  color:var(--tm);letter-spacing:2px;text-transform:uppercase;
+}
+.hero-bg{
+  font-family:var(--ff-d);
+  font-size:clamp(5rem,13vw,11rem);
+  line-height:1;color:transparent;
+  -webkit-text-stroke:1px var(--b2);
+  user-select:none;text-align:right;
+  letter-spacing:4px;
+}
+
+/* ─── LAYOUT ────────────────────────────── */
+.wrap{max-width:1160px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+/* ─── PLAN HEADER ──────────────────────── */
+.plan-hd{
+  background:var(--card);border:1px solid var(--b1);
+  border-radius:14px;padding:1.75rem 2rem;margin-bottom:1.8rem;
+  display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:start;
+  position:relative;overflow:hidden;
+}
+.plan-hd::before{
+  content:'';position:absolute;top:0;left:0;
+  width:3px;height:100%;background:var(--acc);
+}
+.plan-ttl{font-family:var(--ff-d);font-size:2.8rem;letter-spacing:2px;line-height:1;margin-bottom:.4rem}
+.plan-desc{color:var(--tm);font-size:.88rem;max-width:540px;line-height:1.72;margin-bottom:1.2rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{
+  background:var(--surface);border:1px solid var(--b1);color:var(--tm);
+  font-family:var(--ff-c);font-size:.68rem;letter-spacing:1px;
+  text-transform:uppercase;padding:.25rem .65rem;border-radius:4px;
+}
+.tag.hi{border-color:var(--acc);color:var(--acc)}
+.plan-meta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;min-width:180px}
+.meta-box{
+  background:var(--surface);border:1px solid var(--b1);
+  border-radius:10px;padding:.9rem;text-align:center;
+}
+.meta-n{font-family:var(--ff-d);font-size:2rem;color:var(--lime);line-height:1;display:block}
+.meta-l{font-family:var(--ff-c);font-size:.65rem;color:var(--tm);letter-spacing:1.5px;text-transform:uppercase;margin-top:.1rem}
+
+/* ─── SEC TITLE ─────────────────────────── */
+.sec-t{
+  font-family:var(--ff-c);font-size:.72rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--tm);
+  display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;
+}
+.sec-t::after{content:'';flex:1;height:1px;background:var(--b1)}
+
+/* ─── SCHEDULE ──────────────────────────── */
+.sched{display:grid;grid-template-columns:repeat(7,1fr);gap:.45rem;margin-bottom:2rem}
+.sd{
+  background:var(--card);border:1px solid var(--b1);border-top-width:3px;
+  border-radius:9px;padding:.65rem .4rem;text-align:center;
+  transition:transform .2s;
+}
+.sd:hover{transform:translateY(-2px)}
+.sd-n{font-family:var(--ff-c);font-size:.62rem;color:var(--td);letter-spacing:1px;text-transform:uppercase;margin-bottom:.25rem}
+.sd-l{font-family:var(--ff-c);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
+.sd-d{width:7px;height:7px;border-radius:50%;margin:.4rem auto 0}
+.push-c{border-top-color:var(--acc)} .push-c .sd-l{color:var(--acc)} .push-c .sd-d{background:var(--acc)}
+.pull-c{border-top-color:var(--pull)} .pull-c .sd-l{color:var(--pull)} .pull-c .sd-d{background:var(--pull)}
+.legs-c{border-top-color:var(--legs)} .legs-c .sd-l{color:var(--legs)} .legs-c .sd-d{background:var(--legs)}
+.upper-c{border-top-color:var(--acc)} .upper-c .sd-l{color:var(--acc)} .upper-c .sd-d{background:var(--acc)}
+.lower-c{border-top-color:var(--pull)} .lower-c .sd-l{color:var(--pull)} .lower-c .sd-d{background:var(--pull)}
+.cb-c{border-top-color:var(--pink)} .cb-c .sd-l{color:var(--pink)} .cb-c .sd-d{background:var(--pink)}
+.sa-c{border-top-color:var(--purp)} .sa-c .sd-l{color:var(--purp)} .sa-c .sd-d{background:var(--purp)}
+.ha-c{border-top-color:var(--acc)} .ha-c .sd-l{color:var(--acc)} .ha-c .sd-d{background:var(--acc)}
+.hb-c{border-top-color:#ff1744} .hb-c .sd-l{color:#ff1744} .hb-c .sd-d{background:#ff1744}
+.act-c{border-top-color:var(--lime)} .act-c .sd-l{color:var(--lime)} .act-c .sd-d{background:var(--lime)}
+.rest-c{border-top-color:var(--b2);opacity:.45} .rest-c .sd-l{color:var(--td)} .rest-c .sd-d{background:var(--td)}
+
+/* ─── SESSIONS ──────────────────────────── */
+.sess-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.4rem;margin-bottom:3rem}
+.sess-card{
+  background:var(--card);border:1px solid var(--b1);
+  border-radius:13px;overflow:hidden;
+  transition:box-shadow .25s;
+}
+.sess-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.45)}
+.sess-hd{
+  padding:1.1rem 1.4rem;border-bottom:1px solid var(--b1);
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.sess-name{font-family:var(--ff-d);font-size:1.35rem;letter-spacing:1px;line-height:1}
+.sess-sub{font-family:var(--ff-c);font-size:.72rem;color:var(--tm);margin-top:.2rem;letter-spacing:.5px}
+.t-badge{
+  font-family:var(--ff-c);font-weight:700;font-size:.65rem;letter-spacing:1.5px;
+  text-transform:uppercase;padding:.25rem .6rem;border-radius:4px;flex-shrink:0;
+}
+.t-push{background:var(--acc-d);color:var(--acc);border:1px solid rgba(255,69,0,.28)}
+.t-pull{background:var(--pull-d);color:var(--pull);border:1px solid rgba(41,182,246,.28)}
+.t-legs{background:var(--legs-d);color:var(--legs);border:1px solid rgba(105,240,174,.28)}
+.t-upper{background:var(--acc-d);color:var(--acc);border:1px solid rgba(255,69,0,.28)}
+.t-lower{background:var(--pull-d);color:var(--pull);border:1px solid rgba(41,182,246,.28)}
+.t-cb{background:rgba(233,30,99,.12);color:var(--pink);border:1px solid rgba(233,30,99,.28)}
+.t-sa{background:rgba(206,147,216,.12);color:var(--purp);border:1px solid rgba(206,147,216,.28)}
+.t-hvy{background:var(--acc-d);color:var(--acc);border:1px solid rgba(255,69,0,.28)}
+
+/* ─── EXERCISE ROW ──────────────────────── */
+.ex-row{
+  display:grid;grid-template-columns:1fr auto;gap:.9rem;
+  padding:.68rem 1.4rem;border-bottom:1px solid rgba(34,34,46,.5);
+  align-items:center;transition:background .14s;
+}
+.ex-row:last-child{border-bottom:none}
+.ex-row:hover{background:var(--card-h)}
+.ex-name{font-family:var(--ff-c);font-weight:600;font-size:.9rem;letter-spacing:.3px;margin-bottom:.15rem}
+.ex-mus{font-size:.72rem;color:var(--tm)}
+.ex-r{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem}
+.ex-sets{font-family:var(--ff-c);font-weight:700;font-size:.88rem;color:var(--lime);white-space:nowrap}
+.ex-rest{font-family:var(--ff-c);font-size:.68rem;color:var(--tm)}
+.ex-eq{display:flex;gap:.22rem;flex-wrap:wrap;justify-content:flex-end}
+.eb{font-family:var(--ff-c);font-weight:700;font-size:.58rem;letter-spacing:.5px;text-transform:uppercase;padding:.12rem .38rem;border-radius:3px}
+.e-mo{background:rgba(255,152,0,.14);color:#ffa726;border:1px solid rgba(255,152,0,.28)}
+.e-li{background:rgba(76,175,80,.14);color:#66bb6a;border:1px solid rgba(76,175,80,.28)}
+.e-ba{background:rgba(33,150,243,.14);color:#42a5f5;border:1px solid rgba(33,150,243,.28)}
+.e-bw{background:rgba(120,120,150,.14);color:var(--tm);border:1px solid var(--b1)}
+.e-si{background:rgba(255,193,7,.14);color:#ffca28;border:1px solid rgba(255,193,7,.28)}
+.e-fa{background:rgba(255,23,68,.14);color:#ff1744;border:1px solid rgba(255,23,68,.28);font-size:.6rem}
+
+/* ─── HEAVY DUTY NOTE ───────────────────── */
+.hd-note{
+  background:var(--acc-d);border:1px solid rgba(255,69,0,.2);
+  border-radius:10px;padding:.9rem 1.25rem;margin:0 1.4rem 1rem;
+  font-size:.82rem;color:var(--tm);line-height:1.65;
+}
+.hd-note strong{color:var(--acc)}
+
+/* ─── NUTRITION ─────────────────────────── */
+.nut-hd{
+  background:var(--card);border:1px solid var(--b1);border-radius:14px;
+  padding:1.75rem 2rem;margin-bottom:1.8rem;
+  display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
+  position:relative;overflow:hidden;
+}
+.nut-hd::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--lime)}
+.nut-ttl{font-family:var(--ff-d);font-size:2.6rem;letter-spacing:2px;line-height:1;margin-bottom:.4rem}
+.nut-sub{color:var(--tm);font-size:.88rem;max-width:520px;line-height:1.72;margin-bottom:1.3rem}
+.macro-bar{display:flex;height:7px;border-radius:4px;overflow:hidden;gap:2px;margin-bottom:.9rem}
+.mp{background:#ff5722}.mc{background:#2196f3}.mf{background:#ffc107}
+.macro-leg{display:flex;gap:1.4rem;flex-wrap:wrap}
+.ml-item{display:flex;align-items:center;gap:.45rem}
+.ml-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.ml-lbl{font-family:var(--ff-c);font-size:.65rem;color:var(--tm);text-transform:uppercase;letter-spacing:1px;display:block}
+.ml-val{font-family:var(--ff-c);font-weight:700;font-size:.85rem;display:block}
+
+/* Donut */
+.donut-wrap{position:relative;width:138px;height:138px;flex-shrink:0}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.d-kcal{font-family:var(--ff-d);font-size:1.55rem;color:var(--lime);line-height:1;display:block}
+.d-lbl{font-family:var(--ff-c);font-size:.58rem;color:var(--tm);letter-spacing:1.5px;text-transform:uppercase}
+
+/* Budget */
+.budget{
+  background:var(--lime-d);border:1px solid rgba(200,255,0,.18);
+  border-radius:11px;padding:1.1rem 1.4rem;margin-bottom:1.8rem;
+  display:flex;align-items:flex-start;gap:1rem;
+}
+.bgt-icon{width:36px;height:36px;flex-shrink:0;color:var(--lime);margin-top:.1rem}
+.bgt-lbl{font-family:var(--ff-c);font-weight:700;font-size:.88rem;color:var(--lime);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem}
+.bgt-desc{font-size:.82rem;color:var(--tm);line-height:1.6}
+
+/* Meals */
+.meals-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.4rem}
+.meal-card{background:var(--card);border:1px solid var(--b1);border-radius:13px;overflow:hidden}
+.meal-hd{
+  padding:1.1rem 1.4rem;border-bottom:1px solid var(--b1);
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.meal-time{font-family:var(--ff-c);font-size:.68rem;color:var(--tm);letter-spacing:2px;text-transform:uppercase;margin-bottom:.2rem}
+.meal-name{font-family:var(--ff-d);font-size:1.45rem;letter-spacing:1px;line-height:1}
+.meal-kcal-n{font-family:var(--ff-d);font-size:1.5rem;color:var(--lime);line-height:1;text-align:right}
+.meal-kcal-l{font-family:var(--ff-c);font-size:.62rem;color:var(--tm);letter-spacing:1px;text-align:right}
+.meal-macros{
+  display:flex;gap:1rem;padding:.65rem 1.4rem;
+  background:var(--surface);border-bottom:1px solid var(--b1);
+}
+.mm{flex:1;text-align:center}
+.mm-v{font-family:var(--ff-c);font-weight:700;font-size:.9rem;display:block}
+.mm-v.p{color:#ff5722}.mm-v.c{color:#2196f3}.mm-v.f{color:#ffc107}
+.mm-l{font-family:var(--ff-c);font-size:.62rem;color:var(--tm);letter-spacing:1px;text-transform:uppercase}
+.food-row{
+  display:grid;grid-template-columns:1fr auto;gap:.5rem;
+  padding:.62rem 1.4rem;border-bottom:1px solid rgba(34,34,46,.5);
+  align-items:center;transition:background .14s;
+}
+.food-row:last-child{border-bottom:none}
+.food-row:hover{background:var(--card-h)}
+.food-n{font-family:var(--ff-c);font-weight:600;font-size:.88rem;margin-bottom:.1rem}
+.food-p{font-size:.72rem;color:var(--tm)}
+.food-macs{display:flex;gap:.2rem}
+.fm{font-family:var(--ff-c);font-weight:700;font-size:.65rem;padding:.12rem .35rem;border-radius:3px}
+.fmp{background:rgba(255,87,34,.14);color:#ff5722}
+.fmc{background:rgba(33,150,243,.14);color:#2196f3}
+.fmf{background:rgba(255,193,7,.14);color:#ffc107}
+
+/* Tips */
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}
+.tip-card{background:var(--card);border:1px solid var(--b1);border-radius:11px;padding:1.2rem}
+.tip-ico{width:32px;height:32px;color:var(--lime);margin-bottom:.65rem}
+.tip-ttl{font-family:var(--ff-c);font-weight:700;font-size:.88rem;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.4rem}
+.tip-txt{font-size:.82rem;color:var(--tm);line-height:1.65}
+
+/* Totals bar */
+.totals-bar{
+  background:var(--surface);border:1px solid var(--b1);
+  border-radius:11px;padding:1rem 1.5rem;margin-bottom:1.8rem;
+  display:flex;gap:2rem;flex-wrap:wrap;align-items:center;
+}
+.tot-item{text-align:center;flex:1;min-width:80px}
+.tot-n{font-family:var(--ff-d);font-size:1.6rem;line-height:1;display:block}
+.tot-l{font-family:var(--ff-c);font-size:.65rem;color:var(--tm);letter-spacing:1.5px;text-transform:uppercase}
+.tot-kcal{color:var(--lime)}.tot-p{color:#ff5722}.tot-c{color:#2196f3}.tot-f{color:#ffc107}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:fadeUp .38s ease}
+
+/* Footer */
+footer{border-top:1px solid var(--b1);padding:1.8rem;text-align:center;color:var(--td);font-family:var(--ff-c);font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;margin-top:2rem}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--surface)}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+
+/* Responsive */
+@media(max-width:760px){
+  .hero-in{grid-template-columns:1fr}.hero-bg{display:none}
+  .plan-hd{grid-template-columns:1fr}.plan-meta{grid-template-columns:repeat(4,1fr);min-width:unset}
+  .sched{grid-template-columns:repeat(4,1fr)}
+  .sched .sd:nth-child(5),.sched .sd:nth-child(6),.sched .sd:nth-child(7){display:none}
+  .sess-grid,.meals-grid{grid-template-columns:1fr}
+  .nut-hd{grid-template-columns:1fr}
+  .wrap{padding:1.5rem 1rem 3rem}
+  .nav{padding:0 1rem;gap:1rem}
+  .hero{padding:3rem 1rem 2.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">
+    FORGE
+    <small>FITNESS</small>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-btn active" data-p="ppl">PPL</button>
+    <button class="nav-btn" data-p="ul">Upper / Lower</button>
+    <button class="nav-btn" data-p="arnold">Arnold Split</button>
+    <button class="nav-btn" data-p="hd">Heavy Duty</button>
+    <button class="nav-btn nut" data-p="nut">&#127807; Nutrición</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-in">
+    <div>
+      <div class="hero-eye">Programa Completo · Casa &amp; Parque</div>
+      <h1 class="hero-h1">FORJA TU<br><span class="a">CUERPO</span><br><span class="m">EN CASA</span></h1>
+      <p class="hero-desc">4 planes con mochila, ligas y barras de parque. Plan nutricional con macros y presupuesto ajustado para recomposición corporal real.</p>
+      <div class="hero-stats">
+        <div class="h-stat"><span class="n">4</span><span class="l">Planes</span></div>
+        <div class="h-stat"><span class="n">60+</span><span class="l">Ejercicios</span></div>
+        <div class="h-stat"><span class="n">5</span><span class="l">Comidas</span></div>
+        <div class="h-stat"><span class="n">$0</span><span class="l">Gimnasio</span></div>
+      </div>
+    </div>
+    <div class="hero-bg">FORGE</div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="wrap">
+  <div id="content"></div>
+</main>
+
+<footer>FORGE FITNESS &mdash; Entrena · Come · Evoluciona &mdash; Casa · Barras · Mochila · Ligas</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA
+═══════════════════════════════════════ */
+
+const EQ={
+  mo:{l:'MOCHILA',c:'e-mo'},
+  li:{l:'LIGA',c:'e-li'},
+  ba:{l:'BARRA',c:'e-ba'},
+  bw:{l:'P.CORP.',c:'e-bw'},
+  si:{l:'SILLA',c:'e-si'}
+};
+
+const PLANS={
+  ppl:{
+    name:'Push Pull Legs',abbr:'PPL',
+    desc:'El split más popular para hipertrofia. Divide el cuerpo por función de movimiento permitiendo alta frecuencia y volumen óptimo por grupo muscular. Ideal para ganar masa muscular mientras se reduce o mantiene la grasa corporal.',
+    days:6,rest:1,level:'Intermedio',freq:'6 días / semana',
+    schedule:[
+      {d:'LUN',t:'push-c',l:'Push A'},{d:'MAR',t:'pull-c',l:'Pull A'},
+      {d:'MIÉ',t:'legs-c',l:'Legs A'},{d:'JUE',t:'push-c',l:'Push B'},
+      {d:'VIE',t:'pull-c',l:'Pull B'},{d:'SÁB',t:'legs-c',l:'Legs B'},
+      {d:'DOM',t:'rest-c',l:'REST'}
+    ],
+    sessions:[
+      {name:'PUSH A',sub:'Lunes — Empuje',type:'push',
+       exercises:[
+        {n:'Press Pike',m:'Deltoides Anterior',s:4,r:'8–12',rest:'90s',eq:['bw']},
+        {n:'Fondos en Paralelas / Silla',m:'Pecho Inferior · Tríceps',s:4,r:'8–12',rest:'90s',eq:['ba','si']},
+        {n:'Flexiones con Mochila',m:'Pecho · Tríceps',s:4,r:'8–12',rest:'90s',eq:['mo']},
+        {n:'Elevaciones Laterales con Liga',m:'Deltoides Medial',s:3,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Extensión de Tríceps con Liga',m:'Tríceps',s:3,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Flexiones Diamante',m:'Tríceps · Pecho Interno',s:3,r:'10–15',rest:'60s',eq:['bw']}
+       ]},
+      {name:'PULL A',sub:'Martes — Jalón',type:'pull',
+       exercises:[
+        {n:'Dominadas Agarre Prono',m:'Dorsal Ancho · Bíceps',s:4,r:'5–10',rest:'120s',eq:['ba']},
+        {n:'Remo Invertido en Barra',m:'Dorsal Medio · Romboides',s:4,r:'8–12',rest:'90s',eq:['ba']},
+        {n:'Remo con Mochila (1 brazo)',m:'Dorsal · Romboides',s:3,r:'10–12/l',rest:'90s',eq:['mo']},
+        {n:'Curl de Bíceps con Liga',m:'Bíceps',s:4,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Face Pull con Liga',m:'Deltoides Posterior · Manguito',s:3,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Encogimientos con Mochila',m:'Trapecio',s:3,r:'12–15',rest:'60s',eq:['mo']}
+       ]},
+      {name:'LEGS A',sub:'Miércoles — Piernas',type:'legs',
+       exercises:[
+        {n:'Sentadilla con Mochila',m:'Cuádriceps · Glúteos',s:4,r:'10–15',rest:'120s',eq:['mo']},
+        {n:'Zancada Búlgara con Mochila',m:'Cuáds · Glúteos (unilateral)',s:4,r:'8–12/l',rest:'90s',eq:['mo']},
+        {n:'Peso Muerto Rumano con Mochila',m:'Isquiotibiales · Glúteos',s:4,r:'10–12',rest:'90s',eq:['mo']},
+        {n:'Hip Thrust con Mochila',m:'Glúteos',s:4,r:'12–15',rest:'90s',eq:['mo']},
+        {n:'Sentadilla Sumo con Liga',m:'Aductores · Glúteos',s:3,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Elevaciones de Talones Lastradas',m:'Gemelos',s:4,r:'20–25',rest:'45s',eq:['mo']}
+       ]},
+      {name:'PUSH B',sub:'Jueves — Empuje',type:'push',
+       exercises:[
+        {n:'Flexiones Declinadas (pies elevados)',m:'Pecho Superior · Deltoides',s:4,r:'10–15',rest:'90s',eq:['bw']},
+        {n:'Fondos Lastrados con Mochila',m:'Pecho · Tríceps (fuerza)',s:3,r:'6–10',rest:'120s',eq:['ba','mo']},
+        {n:'Flexiones Archer',m:'Pecho Unilateral',s:3,r:'6–10/l',rest:'90s',eq:['bw']},
+        {n:'Press Militar con Mochila',m:'Deltoides · Trapecio',s:3,r:'10–12',rest:'90s',eq:['mo']},
+        {n:'Tríceps en Liga (estilo polea)',m:'Tríceps',s:3,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Flexiones Inclinadas (manos altas)',m:'Pecho Inferior',s:3,r:'12–15',rest:'60s',eq:['bw']}
+       ]},
+      {name:'PULL B',sub:'Viernes — Jalón',type:'pull',
+       exercises:[
+        {n:'Chin-ups (Agarre Supino)',m:'Bíceps · Dorsal Ancho',s:4,r:'5–10',rest:'120s',eq:['ba']},
+        {n:'Remo con Mochila (ambos brazos)',m:'Dorsal Medio',s:4,r:'10–12',rest:'90s',eq:['mo']},
+        {n:'Jalón Recto con Liga',m:'Dorsal Ancho',s:3,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Curl Martillo con Liga',m:'Braquial · Bíceps',s:3,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Retracción Escapular en Barra',m:'Romboides · Trapecio Medio',s:3,r:'10–15',rest:'60s',eq:['ba']},
+        {n:'Curl Concentrado con Liga',m:'Bíceps Pico',s:3,r:'10–12/l',rest:'60s',eq:['li']}
+       ]},
+      {name:'LEGS B',sub:'Sábado — Piernas',type:'legs',
+       exercises:[
+        {n:'Pistol Squat Asistido (pared / barra)',m:'Cuádriceps Unilateral',s:4,r:'5–8/l',rest:'120s',eq:['ba','bw']},
+        {n:'Step-up con Mochila',m:'Cuáds · Glúteos',s:4,r:'10–12/l',rest:'90s',eq:['mo']},
+        {n:'Buenos Días con Liga',m:'Isquiotibiales · Lumbar',s:4,r:'12–15',rest:'90s',eq:['li']},
+        {n:'Hip Thrust a Una Pierna',m:'Glúteos Unilateral',s:3,r:'10–12/l',rest:'90s',eq:['bw']},
+        {n:'Tijeras con Salto (plyométrico)',m:'Cuáds · Glúteos · Cardio',s:3,r:'20 reps',rest:'60s',eq:['bw']},
+        {n:'Elevaciones de Talones 1 pierna',m:'Gemelos Unilateral',s:4,r:'15–20/l',rest:'45s',eq:['bw']}
+       ]}
+    ]
+  },
+
+  ul:{
+    name:'Upper / Lower',abbr:'U/L',
+    desc:'Split de 4 días alternando torso y piernas. Combina fuerza (series pesadas) con hipertrofia (series de volumen). Perfecta progresión lineal para principiantes e intermedios que buscan recomposición corporal sostenida.',
+    days:4,rest:3,level:'Principiante – Intermedio',freq:'4 días / semana',
+    schedule:[
+      {d:'LUN',t:'upper-c',l:'Upper A'},{d:'MAR',t:'lower-c',l:'Lower A'},
+      {d:'MIÉ',t:'act-c',l:'Cardio'},{d:'JUE',t:'upper-c',l:'Upper B'},
+      {d:'VIE',t:'lower-c',l:'Lower B'},{d:'SÁB',t:'rest-c',l:'REST'},
+      {d:'DOM',t:'rest-c',l:'REST'}
+    ],
+    sessions:[
+      {name:'UPPER A',sub:'Lunes — Torso Fuerza',type:'upper',
+       exercises:[
+        {n:'Dominadas Lastradas con Mochila',m:'Dorsal · Bíceps (fuerza)',s:4,r:'4–6',rest:'150s',eq:['ba','mo']},
+        {n:'Flexiones con Mochila (pesada)',m:'Pecho · Tríceps (fuerza)',s:4,r:'4–6',rest:'150s',eq:['mo']},
+        {n:'Remo Invertido con Mochila',m:'Dorsal Medio · Romboides',s:4,r:'6–8',rest:'120s',eq:['ba','mo']},
+        {n:'Press Pike Estricto',m:'Deltoides Anterior',s:3,r:'6–8',rest:'120s',eq:['bw']},
+        {n:'Fondos Lastrados',m:'Tríceps · Pecho Inferior',s:3,r:'6–8',rest:'120s',eq:['ba','mo']},
+        {n:'Curl de Bíceps con Liga (pesada)',m:'Bíceps',s:3,r:'8–10',rest:'90s',eq:['li']}
+       ]},
+      {name:'LOWER A',sub:'Martes — Piernas Fuerza',type:'lower',
+       exercises:[
+        {n:'Sentadilla con Mochila (pesada)',m:'Cuádriceps · Glúteos',s:4,r:'5–8',rest:'150s',eq:['mo']},
+        {n:'Peso Muerto Rumano con Mochila',m:'Isquios · Glúteos',s:4,r:'6–8',rest:'120s',eq:['mo']},
+        {n:'Zancada Búlgara (carga máxima)',m:'Cuáds · Glúteos Unilateral',s:4,r:'6–8/l',rest:'120s',eq:['mo']},
+        {n:'Hip Thrust Pesado',m:'Glúteos (fuerza)',s:4,r:'8–10',rest:'120s',eq:['mo']},
+        {n:'Elevaciones de Talones Lastradas',m:'Gemelos',s:5,r:'15–20',rest:'60s',eq:['mo']}
+       ]},
+      {name:'UPPER B',sub:'Jueves — Torso Hipertrofia',type:'upper',
+       exercises:[
+        {n:'Chin-ups (Volumen)',m:'Bíceps · Dorsal',s:4,r:'8–12',rest:'90s',eq:['ba']},
+        {n:'Flexiones Declinadas',m:'Pecho Superior',s:4,r:'10–15',rest:'90s',eq:['bw']},
+        {n:'Face Pull con Liga',m:'Deltoides Posterior · Manguito',s:4,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Flexiones Inclinadas',m:'Pecho Inferior',s:4,r:'10–15',rest:'90s',eq:['bw']},
+        {n:'Curl Martillo con Liga',m:'Braquial · Bíceps',s:3,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Extensión Tríceps con Liga',m:'Tríceps',s:3,r:'12–15',rest:'60s',eq:['li']}
+       ]},
+      {name:'LOWER B',sub:'Viernes — Piernas Hipertrofia',type:'lower',
+       exercises:[
+        {n:'Sentadilla Goblet con Mochila',m:'Cuádriceps · Glúteos',s:4,r:'12–15',rest:'90s',eq:['mo']},
+        {n:'Zancada Alternada con Mochila',m:'Cuáds · Glúteos',s:4,r:'12–15/l',rest:'90s',eq:['mo']},
+        {n:'Buenos Días con Liga',m:'Isquios · Lumbar',s:3,r:'12–15',rest:'90s',eq:['li']},
+        {n:'Hip Thrust (volumen)',m:'Glúteos',s:4,r:'15–20',rest:'60s',eq:['mo']},
+        {n:'Sentadilla Sumo con Liga',m:'Aductores · Glúteos',s:3,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Elevaciones de Gemelos (alta rep)',m:'Gemelos',s:5,r:'25–30',rest:'45s',eq:['bw']}
+       ]}
+    ]
+  },
+
+  arnold:{
+    name:'Arnold Split',abbr:'ARNOLD',
+    desc:'El programa de Arnold Schwarzenegger. Divide el cuerpo en 3 grupos entrenados dos veces por semana con muy alto volumen. Máxima frecuencia de estimulación por grupo muscular. Requiere una recuperación excelente.',
+    days:6,rest:1,level:'Avanzado',freq:'6 días / semana',
+    schedule:[
+      {d:'LUN',t:'cb-c',l:'P+E A'},{d:'MAR',t:'sa-c',l:'H+B A'},
+      {d:'MIÉ',t:'legs-c',l:'Piernas'},{d:'JUE',t:'cb-c',l:'P+E B'},
+      {d:'VIE',t:'sa-c',l:'H+B B'},{d:'SÁB',t:'legs-c',l:'Piernas'},
+      {d:'DOM',t:'rest-c',l:'REST'}
+    ],
+    sessions:[
+      {name:'PECHO + ESPALDA',sub:'Lunes · Jueves',type:'cb',
+       exercises:[
+        {n:'Flexiones con Mochila (pesada)',m:'Pecho · Tríceps',s:5,r:'6–10',rest:'120s',eq:['mo']},
+        {n:'Dominadas Agarre Prono',m:'Dorsal Ancho · Bíceps',s:5,r:'5–10',rest:'120s',eq:['ba']},
+        {n:'Flexiones Declinadas',m:'Pecho Superior',s:4,r:'10–15',rest:'90s',eq:['bw']},
+        {n:'Remo Invertido en Barra',m:'Dorsal Medio · Romboides',s:4,r:'8–12',rest:'90s',eq:['ba']},
+        {n:'Fondos en Paralelas / Silla',m:'Pecho Inferior · Tríceps',s:3,r:'10–15',rest:'90s',eq:['ba','si']},
+        {n:'Pullover con Liga',m:'Dorsal · Serratos',s:3,r:'12–15',rest:'60s',eq:['li']}
+       ]},
+      {name:'HOMBROS + BRAZOS',sub:'Martes · Viernes',type:'sa',
+       exercises:[
+        {n:'Press Pike Estricto',m:'Deltoides Anterior',s:4,r:'6–10',rest:'120s',eq:['bw']},
+        {n:'Chin-ups (Agarre Supino)',m:'Bíceps Pico Alto',s:4,r:'5–10',rest:'120s',eq:['ba']},
+        {n:'Elevaciones Laterales con Liga',m:'Deltoides Medial',s:4,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Curl Concentrado con Liga',m:'Bíceps Pico',s:3,r:'12–15/l',rest:'60s',eq:['li']},
+        {n:'Fondos (énfasis tríceps)',m:'Tríceps',s:4,r:'10–15',rest:'90s',eq:['ba','si']},
+        {n:'Extensión Tríceps con Liga',m:'Cabeza Larga Tríceps',s:3,r:'12–15',rest:'60s',eq:['li']},
+        {n:'Face Pull con Liga',m:'Deltoides Posterior',s:3,r:'15–20',rest:'60s',eq:['li']}
+       ]},
+      {name:'PIERNAS',sub:'Miércoles · Sábado',type:'legs',
+       exercises:[
+        {n:'Sentadilla con Mochila',m:'Cuádriceps · Glúteos',s:5,r:'8–12',rest:'120s',eq:['mo']},
+        {n:'Zancada Búlgara con Mochila',m:'Cuáds · Glúteos Unilateral',s:4,r:'8–12/l',rest:'90s',eq:['mo']},
+        {n:'Peso Muerto Rumano con Mochila',m:'Isquios · Glúteos',s:4,r:'10–12',rest:'90s',eq:['mo']},
+        {n:'Hip Thrust con Mochila',m:'Glúteos',s:4,r:'12–15',rest:'90s',eq:['mo']},
+        {n:'Sentadilla Sumo con Liga',m:'Aductores · Glúteos',s:3,r:'15–20',rest:'60s',eq:['li']},
+        {n:'Elevaciones de Talones Lastradas',m:'Gemelos',s:5,r:'20–25',rest:'45s',eq:['mo']}
+       ]}
+    ]
+  },
+
+  hd:{
+    name:'Heavy Duty',abbr:'HD',
+    desc:'Filosofía de Mike Mentzer: mínimo volumen, máxima intensidad, fallo muscular absoluto, amplia recuperación. Cada serie al fallo con Rest-Pause. Menos sesiones, más resultados si la recuperación está optimizada.',
+    days:3,rest:4,level:'Avanzado',freq:'3 días / semana',
+    note:'Cada serie al <strong>FALLO MUSCULAR ABSOLUTO</strong>. Técnica <strong>Rest-Pause</strong>: llega al fallo → descansa 10–15s → 2–3 reps más. Solo 2 series por ejercicio. <strong>5–7 minutos de descanso entre ejercicios.</strong> La recuperación es parte del protocolo.',
+    schedule:[
+      {d:'LUN',t:'ha-c',l:'DÍA A'},{d:'MAR',t:'rest-c',l:'REST'},
+      {d:'MIÉ',t:'hb-c',l:'DÍA B'},{d:'JUE',t:'rest-c',l:'REST'},
+      {d:'VIE',t:'ha-c',l:'DÍA A'},{d:'SÁB',t:'rest-c',l:'REST'},
+      {d:'DOM',t:'rest-c',l:'REST'}
+    ],
+    sessions:[
+      {name:'DÍA A',sub:'Empuje + Cuádriceps',type:'hvy',
+       exercises:[
+        {n:'Flexiones con Mochila',m:'Pecho · Tríceps · Deltoides',s:2,r:'Fallo + Rest-Pause',rest:'5–7 min',eq:['mo'],f:true},
+        {n:'Fondos Lastrados',m:'Pecho Inferior · Tríceps',s:2,r:'Fallo Absoluto',rest:'5 min',eq:['ba','mo'],f:true},
+        {n:'Press Pike',m:'Deltoides Anterior',s:2,r:'Fallo + Rest-Pause',rest:'5 min',eq:['bw'],f:true},
+        {n:'Sentadilla con Mochila',m:'Cuádriceps · Glúteos',s:2,r:'Fallo + Rest-Pause',rest:'7 min',eq:['mo'],f:true},
+        {n:'Extensión Tríceps con Liga',m:'Tríceps (aislamiento)',s:2,r:'Fallo Absoluto',rest:'5 min',eq:['li'],f:true}
+       ]},
+      {name:'DÍA B',sub:'Jalón + Isquios / Glúteos',type:'hvy',
+       exercises:[
+        {n:'Dominadas (máximo esfuerzo)',m:'Dorsal Ancho · Bíceps',s:2,r:'Fallo + Rest-Pause',rest:'5–7 min',eq:['ba'],f:true},
+        {n:'Remo Invertido en Barra',m:'Dorsal Medio · Romboides',s:2,r:'Fallo Absoluto',rest:'5 min',eq:['ba'],f:true},
+        {n:'Curl de Bíceps con Liga',m:'Bíceps',s:2,r:'Fallo + Rest-Pause',rest:'5 min',eq:['li'],f:true},
+        {n:'Peso Muerto Rumano con Mochila',m:'Isquios · Glúteos · Lumbar',s:2,r:'Fallo Absoluto',rest:'7 min',eq:['mo'],f:true},
+        {n:'Hip Thrust con Mochila',m:'Glúteos (máxima contracción)',s:2,r:'Fallo + Rest-Pause',rest:'5 min',eq:['mo'],f:true}
+       ]}
+    ]
+  }
+};
+
+const NUTRITION={
+  protein:170,carbs:275,fat:65,calories:2480,
+  budget:'$45–65 USD / mes (mercado local Ecuador)',
+  note:'Para persona de ~75 kg en entrenamiento en casa. Ajusta ±10% según tu peso y respuesta.',
+  meals:[
+    {time:'7:00 AM',name:'DESAYUNO',kcal:620,p:44,c:70,f:18,
+     foods:[
+      {n:'Avena en agua',por:'100 g',p:13,c:67,f:7},
+      {n:'Huevos enteros revueltos',por:'4 unidades',p:28,c:0,f:20},
+      {n:'Plátano / Banano',por:'1 mediano (120 g)',p:1,c:27,f:0},
+      {n:'Canela (opcional)',por:'1 cdta',p:0,c:2,f:0}
+     ]},
+    {time:'10:00 AM',name:'MEDIA MAÑANA',kcal:320,p:35,c:35,f:5,
+     foods:[
+      {n:'Atún al natural',por:'1 lata 170 g',p:35,c:0,f:5},
+      {n:'Arroz cocido',por:'100 g',p:3,c:28,f:0},
+      {n:'Tomate + pepino (ensalada)',por:'100 g',p:1,c:7,f:0}
+     ]},
+    {time:'1:00 PM',name:'ALMUERZO',kcal:560,p:48,c:60,f:10,
+     foods:[
+      {n:'Pechuga de pollo a la plancha',por:'150 g',p:37,c:0,f:4},
+      {n:'Arroz blanco cocido',por:'150 g',p:3,c:42,f:0},
+      {n:'Lentejas cocidas',por:'100 g',p:9,c:20,f:0},
+      {n:'Ensalada mixta',por:'100 g',p:2,c:6,f:0},
+      {n:'Aceite de oliva (aliño)',por:'1 cdta (5 ml)',p:0,c:0,f:5}
+     ]},
+    {time:'4:00 PM',name:'POST-ENTRENO',kcal:440,p:30,c:52,f:13,
+     foods:[
+      {n:'Huevos revueltos',por:'3 unidades',p:21,c:0,f:15},
+      {n:'Avena (media porción)',por:'50 g',p:6,c:34,f:3},
+      {n:'Plátano maduro',por:'1 unidad',p:1,c:27,f:0},
+      {n:'Leche semi-descremada',por:'100 ml',p:3,c:5,f:3}
+     ]},
+    {time:'8:00 PM',name:'CENA',kcal:540,p:48,c:58,f:11,
+     foods:[
+      {n:'Pollo a la plancha',por:'150 g',p:37,c:0,f:4},
+      {n:'Camote / Batata cocida',por:'200 g',p:2,c:48,f:0},
+      {n:'Brócoli al vapor',por:'100 g',p:3,c:7,f:0},
+      {n:'Aceite de oliva',por:'1 cdta (5 ml)',p:0,c:0,f:5},
+      {n:'Yogur griego (opcional)',por:'100 g',p:9,c:4,f:1}
+     ]}
+  ],
+  tips:[
+    {ico:'ti-droplet',t:'Hidratación',tx:'Consume 35–40 ml de agua por kg de peso. Para 75 kg: 2.6–3 L diarios. Aumenta en días de entrenamiento intenso.'},
+    {ico:'ti-meat',t:'Distribución de proteína',tx:'Distribuye 30–40 g de proteína en cada comida principal para maximizar la síntesis proteica muscular (MPS).'},
+    {ico:'ti-clock',t:'Timing de carbohidratos',tx:'Prioriza carbohidratos en desayuno y post-entreno. Reduce en la cena para mejorar la composición corporal.'},
+    {ico:'ti-moon',t:'Sueño y recuperación',tx:'El músculo se construye durante el descanso. 7–9 horas de sueño son tan importantes como la nutrición y el entrenamiento.'}
+  ]
+};
+
+/* ═══════════════════════════════════════
+   RENDER HELPERS
+═══════════════════════════════════════ */
+
+function eqBadge(k){const e=EQ[k];return e?`<span class="eb ${e.c}">${e.l}</span>`:''}
+function fallBadge(){return`<span class="eb e-fa">AL FALLO</span>`}
+
+function renderEx(ex){
+  const eq=ex.eq.map(eqBadge).join('');
+  const fb=ex.f?fallBadge():'';
+  return`<div class="ex-row">
+    <div>
+      <div class="ex-name">${ex.n}</div>
+      <div class="ex-mus">${ex.m}</div>
+    </div>
+    <div class="ex-r">
+      <div class="ex-sets">${ex.s} × ${ex.r}</div>
+      <div class="ex-rest">⏱ ${ex.rest}</div>
+      <div class="ex-eq">${fb}${eq}</div>
+    </div>
+  </div>`;
+}
+
+function renderSess(sess){
+  const typeCls='t-'+sess.type.replace('-','');
+  const typeLabel=sess.type.toUpperCase().replace('CB','P+E').replace('SA','H+B').replace('HVY','HEAVY');
+  const hdNote=sess.hdNote?`<div class="hd-note">${sess.hdNote}</div>`:'';
+  return`<div class="sess-card">
+    <div class="sess-hd">
+      <div>
+        <div class="sess-name">${sess.name}</div>
+        <div class="sess-sub">${sess.sub}</div>
+      </div>
+      <span class="t-badge ${typeCls}">${typeLabel}</span>
+    </div>
+    ${hdNote}
+    <div>${sess.exercises.map(renderEx).join('')}</div>
+  </div>`;
+}
+
+function renderSched(sched){
+  return sched.map(s=>`<div class="sd ${s.t}">
+    <div class="sd-n">${s.d}</div>
+    <div class="sd-l">${s.l}</div>
+    <div class="sd-d"></div>
+  </div>`).join('');
+}
+
+function renderPlan(k){
+  const p=PLANS[k];
+  const hdNote=p.note?`<div class="hd-note" style="margin-bottom:1.5rem">⚡ <strong>PROTOCOLO:</strong> ${p.note}</div>`:'';
+  return`<div class="anim">
+    <div class="plan-hd">
+      <div>
+        <div class="plan-ttl">${p.name}</div>
+        <p class="plan-desc">${p.desc}</p>
+        <div class="tags">
+          <span class="tag hi">${p.abbr}</span>
+          <span class="tag">${p.level}</span>
+          <span class="tag">${p.freq}</span>
+          <span class="tag">Casa · Parque · Mochila · Ligas</span>
+        </div>
+      </div>
+      <div class="plan-meta">
+        <div class="meta-box"><span class="meta-n">${p.days}</span><span class="meta-l">Días Entren.</span></div>
+        <div class="meta-box"><span class="meta-n">${p.rest}</span><span class="meta-l">Días Desc.</span></div>
+      </div>
+    </div>
+    <div class="sec-t">Distribución Semanal</div>
+    <div class="sched" style="margin-bottom:1.8rem">${renderSched(p.schedule)}</div>
+    ${hdNote}
+    <div class="sec-t">Sesiones de Entrenamiento</div>
+    <div class="sess-grid">${p.sessions.map(renderSess).join('')}</div>
+  </div>`;
+}
+
+/* Donut SVG */
+function donut(protein,carbs,fat){
+  const t=protein*4+carbs*4+fat*9;
+  const pP=protein*4/t,cP=carbs*4/t,fP=fat*9/t;
+  const r=54,cx=69,cy=69,circ=2*Math.PI*r;
+  const pD=pP*circ,cD=cP*circ,fD=fP*circ;
+  const rot=-90;
+  function arc(d,color,offset){
+    return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="13"
+      stroke-dasharray="${d.toFixed(2)} ${(circ-d).toFixed(2)}"
+      stroke-dashoffset="${(-offset).toFixed(2)}"
+      transform="rotate(${rot} ${cx} ${cy})"/>`;
+  }
+  return`<svg width="138" height="138" viewBox="0 0 138 138">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22222e" stroke-width="13"/>
+    ${arc(pD,'#ff5722',0)}
+    ${arc(cD,'#2196f3',pD)}
+    ${arc(fD,'#ffc107',pD+cD)}
+  </svg>`;
+}
+
+function renderNut(){
+  const n=NUTRITION;
+  const t=n.protein*4+n.carbs*4+n.fat*9;
+  const pp=Math.round(n.protein*4/t*100);
+  const cp=Math.round(n.carbs*4/t*100);
+  const fp=Math.round(n.fat*9/t*100);
+
+  const meals=n.meals.map(m=>{
+    const foods=m.foods.map(f=>`<div class="food-row">
+      <div>
+        <div class="food-n">${f.n}</div>
+        <div class="food-p">${f.por}</div>
+      </div>
+      <div class="food-macs">
+        <span class="fm fmp">P:${f.p}g</span>
+        <span class="fm fmc">C:${f.c}g</span>
+        <span class="fm fmf">G:${f.f}g</span>
+      </div>
+    </div>`).join('');
+    return`<div class="meal-card">
+      <div class="meal-hd">
+        <div>
+          <div class="meal-time">${m.time}</div>
+          <div class="meal-name">${m.name}</div>
+        </div>
+        <div>
+          <div class="meal-kcal-n">${m.kcal}</div>
+          <div class="meal-kcal-l">kcal</div>
+        </div>
+      </div>
+      <div class="meal-macros">
+        <div class="mm"><span class="mm-v p">${m.p}g</span><span class="mm-l">Proteína</span></div>
+        <div class="mm"><span class="mm-v c">${m.c}g</span><span class="mm-l">Carbos</span></div>
+        <div class="mm"><span class="mm-v f">${m.f}g</span><span class="mm-l">Grasas</span></div>
+      </div>
+      <div>${foods}</div>
+    </div>`;
+  }).join('');
+
+  const tips=n.tips.map(tip=>`<div class="tip-card">
+    <i class="ti ${tip.ico} tip-ico" aria-hidden="true"></i>
+    <div class="tip-ttl">${tip.t}</div>
+    <p class="tip-txt">${tip.tx}</p>
+  </div>`).join('');
+
+  return`<div class="anim">
+    <div class="nut-hd">
+      <div>
+        <div class="nut-ttl">PLAN NUTRICIONAL</div>
+        <p class="nut-sub">Recomposición corporal: ganar músculo y reducir grasa. ${n.note}</p>
+        <div class="macro-bar">
+          <div class="mp" style="width:${pp}%"></div>
+          <div class="mc" style="width:${cp}%"></div>
+          <div class="mf" style="width:${fp}%"></div>
+        </div>
+        <div class="macro-leg">
+          <div class="ml-item"><div class="ml-dot" style="background:#ff5722"></div><div><span class="ml-lbl">Proteína</span><span class="ml-val" style="color:#ff5722">${n.protein}g (${pp}%)</span></div></div>
+          <div class="ml-item"><div class="ml-dot" style="background:#2196f3"></div><div><span class="ml-lbl">Carbohidratos</span><span class="ml-val" style="color:#2196f3">${n.carbs}g (${cp}%)</span></div></div>
+          <div class="ml-item"><div class="ml-dot" style="background:#ffc107"></div><div><span class="ml-lbl">Grasas</span><span class="ml-val" style="color:#ffc107">${n.fat}g (${fp}%)</span></div></div>
+        </div>
+      </div>
+      <div class="donut-wrap">
+        ${donut(n.protein,n.carbs,n.fat)}
+        <div class="donut-center">
+          <span class="d-kcal">${n.calories}</span>
+          <span class="d-lbl">KCAL</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="totals-bar">
+      <div class="tot-item"><span class="tot-n tot-kcal">${n.calories}</span><span class="tot-l">Calorías diarias</span></div>
+      <div class="tot-item"><span class="tot-n tot-p">${n.protein}g</span><span class="tot-l">Proteína</span></div>
+      <div class="tot-item"><span class="tot-n tot-c">${n.carbs}g</span><span class="tot-l">Carbohidratos</span></div>
+      <div class="tot-item"><span class="tot-n tot-f">${n.fat}g</span><span class="tot-l">Grasas</span></div>
+    </div>
+
+    <div class="budget">
+      <svg class="bgt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <div>
+        <div class="bgt-lbl">Presupuesto: ${n.budget}</div>
+        <p class="bgt-desc">Huevos · Pollo · Arroz · Avena · Lentejas · Atún · Plátano · Camote · Brócoli · Leche — todos disponibles en mercado local o supermercado a precios accesibles.</p>
+      </div>
+    </div>
+
+    <div class="sec-t">Plan de Comidas Diario</div>
+    <div class="meals-grid">${meals}</div>
+
+    <div class="sec-t" style="margin-top:2.2rem">Consejos Clave</div>
+    <div class="tips-grid">${tips}</div>
+  </div>`;
+}
+
+/* ═══════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════ */
+let current='ppl';
+
+function switchTab(p){
+  current=p;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.p===p));
+  const c=document.getElementById('content');
+  c.innerHTML=p==='nut'?renderNut():renderPlan(p);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.addEventListener('click',()=>switchTab(b.dataset.p));
+  });
+  switchTab('ppl');
+});
+</script>
+<!-- Tabler icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+</body>
+</html>
