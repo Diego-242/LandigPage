@@ -98,7 +98,7 @@ function leer(src) {
   const atom = () => {
     const k = T[p++]; if (!k) throw Error('La fórmula está incompleta');
     if (k.t === 'n' || k.t === 'v') return k;
-    if (k.t === 'f') { let pw = null; if (at() === '^') { p++; pw = atom(); } let a; if (at() === '(') { p++; a = expr(); if (T[p++]?.t !== ')') throw Error('Falta cerrar un paréntesis )'); } else a = pot(); const f = { o: 'f', f: k.v, a }; return pw ? { o: '^', a: f, b: pw } : f; }
+    if (k.t === 'f') { let pw = null; if (at() === '^') { p++; pw = atom(); } let a; if (at() === '(') { p++; a = expr(); if (T[p++]?.t !== ')') throw Error('Falta cerrar un paréntesis )'); } else { a = pot(); if (a.t === 'n' && at() === 'v') a = { o: '*', a, b: pot(), imp: 1 }; } const f = { o: 'f', f: k.v, a }; return pw ? { o: '^', a: f, b: pw } : f; }
     if (k.t === '(') { const a = expr(); if (T[p++]?.t !== ')') throw Error('Falta cerrar un paréntesis )'); return a; }
     if (k.t === '|') { const a = expr(); if (T[p++]?.t !== '|') throw Error('Falta cerrar la barra |'); return { o: 'f', f: 'abs', a }; }
     throw Error('Hay un símbolo fuera de lugar: ' + k.t);
@@ -106,8 +106,9 @@ function leer(src) {
   const ast = expr(); if (p < T.length) throw Error('Sobra algo al final de la fórmula');
   return { f: comp(ast), tex: tex(ast), ast };
 }
-function esConst(n) { return n.t === 'n' || (n.t === 'v' && 'iepi'.includes(n.v)) || (n.o && (n.o === 'f' || n.o === 'neg' ? esConst(n.a) : esConst(n.a) && esConst(n.b))); }
+function esConst(n) { return n.t === 'n' || n.t === 'k' || (n.t === 'v' && 'iepi'.includes(n.v)) || (n.o && (n.o === 'f' || n.o === 'neg' ? esConst(n.a) : esConst(n.a) && esConst(n.b))); }
 function comp(n) {
+  if (n.t === 'k') { const v = n.v; return () => v; } /* constante compleja ya calculada, con su texto en n.x */
   if (n.t === 'n') { const v = [n.v, 0]; return () => v; }
   if (n.t === 'v') { if (n.v === 'z') return z => z; if (n.v === 'x') return z => [z[0], 0]; if (n.v === 'y') return z => [z[1], 0]; const v = n.v === 'i' ? [0, 1] : n.v === 'e' ? [Math.E, 0] : [PI, 0]; return () => v; }
   if (esConst(n) && !n._c) { n._c = 1; const v = comp(n)([0, 0]); return () => v; }
@@ -120,6 +121,7 @@ function comp(n) {
 }
 function tex(n, q = 0) {
   if (n.t === 'n') return String(n.v);
+  if (n.t === 'k') return q >= 2 && /.[+-]/.test(n.x) ? `\\left(${n.x}\\right)` : n.x;
   if (n.t === 'v') return n.v === 'pi' ? '\\pi' : n.v;
   const w = (s, l) => l < q ? `\\left(${s}\\right)` : s;
   if (n.o === 'neg') return w('-' + tex(n.a, 2), 1);

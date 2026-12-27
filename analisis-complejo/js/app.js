@@ -3,6 +3,8 @@
    app.js — capítulos, ejemplos paso a paso, laboratorios,
    preguntas, prácticas, examen y navegación
    ============================================================ */
+/* CURSO (opcional, en otro archivo) cambia título, partes, inicio y páginas extra: así dos páginas usan este mismo motor */
+const CU = typeof CURSO === 'undefined' ? {} : CURSO, TITULO = CU.titulo || 'Análisis complejo', CLAVE = CU.clave || 'analisis-complejo';
 const CAPS = [], LABS = {}, GEN = {}, ERRATAS = [];
 const CAP = o => CAPS.push(o), LAB = (id, o) => { LABS[id] = o; };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -30,7 +32,7 @@ function construir(html, cap) {
   $$('x-def', d).forEach(e => { const n = document.createElement('div'); n.className = 'def'; n.innerHTML = `<b>${e.getAttribute('t')}</b>${sl(e.getAttribute('s'))}<div>${e.innerHTML}</div>`; e.replaceWith(n); });
   $$('x-mal', d).forEach(e => { const n = document.createElement('div'); n.className = 'mal'; n.innerHTML = `<div class="no"><b>Mal</b> ${e.getAttribute('m')}</div><div class="bi"><b>Bien</b> ${e.getAttribute('b')}</div><p>${e.innerHTML}</p>`; e.replaceWith(n); });
   $$('table', d).forEach(t => { const w = document.createElement('div'); w.className = 'scroll'; t.replaceWith(w); w.append(t); });
-  $$('x-lab', d).forEach(e => { const n = document.createElement('section'); n.className = 'lab'; n.dataset.lab = e.id; e.replaceWith(n); });
+  $$('x-lab', d).forEach(e => { const n = document.createElement('section'); n.className = 'lab'; n.id = e.id; n.dataset.lab = e.id; e.replaceWith(n); });
   $$('x-gen', d).forEach(e => { const n = document.createElement('section'); n.className = 'gen'; n.dataset.gen = e.getAttribute('ids'); e.replaceWith(n); });
   const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) if (w.currentNode.data.includes('\u0001')) L.push(w.currentNode);
   for (const t of L) { const f = document.createElement('template'); f.innerHTML = esc(t.data).replace(/\u0001(\d+)\u0002/g, (_, i) => T[+i]); t.replaceWith(f.content); }
@@ -39,8 +41,8 @@ function construir(html, cap) {
 
 /* ---------- memoria (sólo en este navegador) ---------- */
 const MEM = { prog: {}, modo: 'leer', labs: {} };
-try { Object.assign(MEM, JSON.parse(localStorage.getItem('analisis-complejo') || '{}')); } catch { }
-const guarda = () => { try { localStorage.setItem('analisis-complejo', JSON.stringify(MEM)); } catch { } };
+try { Object.assign(MEM, JSON.parse(localStorage.getItem(CLAVE) || '{}')); } catch { }
+const guarda = () => { try { localStorage.setItem(CLAVE, JSON.stringify(MEM)); } catch { } };
 
 /* ---------- laboratorio ---------- */
 let LID = 0;
@@ -51,7 +53,7 @@ class Lab {
     if (o.rango) for (const k in o.rango) D.p[k] = { ...D.p[k], ...o.rango[k] };
     const oculta = o.oculta || []; Object.assign(this.p, structuredClone(v0), MEM.labs[key] || {});
     const uid = 'L' + (++LID);
-    host.innerHTML = `<div class="in"><h3>${M(D.t)}</h3>${D.d ? `<p class="ld">${M(D.d)}</p>` : ''}<div class="cuerpo"><div class="gr g${D.g.length}"></div><div class="lado"><div class="ctl"></div><div class="lee" aria-live="polite"></div></div></div>${D.pre ? `<div class="chips"><b>Prueba con</b>${D.pre.map((x, i) => `<button type="button" class="chip" data-i="${i}">${M(x[0])}</button>`).join('')}</div>` : ''}${D.retos ? `<div class="retos"><b>¿Y si lo muevo?</b><ul>${D.retos.map((x, i) => `<li>${x[1] ? `<button type="button" class="b sec" data-r="${i}">Hazlo</button>` : ''}<span>${M(x[0])}</span></li>`).join('')}</ul></div>` : ''}</div>`;
+    host.innerHTML = `<div class="in"><h3>${M(D.t)}</h3>${D.d ? `<p class="ld">${M(D.d)}</p>` : ''}<div class="cuerpo"><div class="gr g${D.g.length}"></div><div class="lado"><div class="ctl"></div><div class="lee" aria-live="polite"></div></div></div>${D.ancho ? '<div class="anch" aria-live="polite"></div>' : ''}${D.pre ? `<div class="chips"><b>Prueba con</b>${D.pre.map((x, i) => `<button type="button" class="chip" data-i="${i}">${M(x[0])}</button>`).join('')}</div>` : ''}${D.retos ? `<div class="retos"><b>¿Y si lo muevo?</b><ul>${D.retos.map((x, i) => `<li>${x[1] ? `<button type="button" class="b sec" data-r="${i}">Hazlo</button>` : ''}<span>${M(x[0])}</span></li>`).join('')}</ul></div>` : ''}</div>`;
     const gr = $('.gr', host), ctl = $('.ctl', host); this.lee = $('.lee', host);
     this.g = {}; for (const q of D.g) { const P = this.g[q.id] = new Plot(gr, { ...q, ...(o.g_ && o.g_[q.id]), t: q.t }); P.redraw = () => this.pinta(); P.mueve = (k, v) => this.mueve(k, v); if (D.clic) P.clic = v => { D.clic(v, this.p, q.id, this); this.sinc(); this.pinta(); }; if (D.dib && D.dib[0] === q.id) P.dib = (v, e) => { D.dib[1](v, e, this.p, this); this.sinc(); this.pinta(); }; }
     this.set = {};
@@ -63,6 +65,7 @@ class Lab {
       if (q.t === 's') { e.innerHTML = q.o.length <= 4 && !q.lista ? `<span class="et">${l}</span><span class="seg" role="group">${q.o.map(x => `<button type="button" data-v="${esc(x[0])}">${M(x[1])}</button>`).join('')}</span>` : `<label for="${I}">${l}</label><select id="${I}">${q.o.map(x => `<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}</select>`; const s = $('select', e); if (s) { put = v => { s.value = v; }; s.onchange = () => { this.p[k] = s.value; camb(); }; } else { put = v => $$('button', e).forEach(b => b.setAttribute('aria-pressed', b.dataset.v === String(v))); e.onclick = x => { const b = x.target.closest('button'); if (b) { this.p[k] = b.dataset.v; put(this.p[k]); camb(); } }; } }
       if (q.t === 'b') { e.innerHTML = `<label for="${I}"><input id="${I}" type="checkbox">${l}</label>`; const a = $('input', e); put = v => { a.checked = !!v; }; a.onchange = () => { this.p[k] = a.checked; camb(); }; }
       if (q.t === 'f') { e.innerHTML = `<label for="${I}">${l}</label><input id="${I}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="err" role="status"></span>`; const a = $('input', e), er = $('.err', e); put = v => { if (document.activeElement !== a) a.value = v; er.textContent = this.err && this.err[k] || ''; }; a.oninput = () => { this.p[k] = a.value; this.lee_(k); er.textContent = this.err[k] || ''; if (!this.err[k]) camb(); }; }
+      if (q.t === 'tx') { e.innerHTML = `<label for="${I}">${l}</label><input id="${I}" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">`; const a = $('input', e); put = v => { if (document.activeElement !== a) a.value = v; }; a.oninput = () => { this.p[k] = a.value; camb(); }; }
       if (q.t === 'x') { e.innerHTML = `<button type="button" class="b">${l}</button>`; $('button', e).onclick = () => { q.f(this.p, this); this.sinc(); this.save(); this.pinta(); }; put = () => { }; }
       if (q.si) e.dataset.si = 1; this.set[k] = [put, e, q]; ctl.append(e);
     }
@@ -77,7 +80,7 @@ class Lab {
   chk() { for (const k in this.set) { const [, e, q] = this.set[k]; if (q.si) e.hidden = !q.si(this.p); } }
   save() { MEM.labs[this.key] = this.p; clearTimeout(this.ts); this.ts = setTimeout(guarda, 400); }
   pinta() { if (this.pend) return; this.pend = true; requestAnimationFrame(() => { this.pend = false; if (this.vivo) this.ya(); }); }
-  ya() { for (const P of Object.values(this.g)) P.limpia(); let r; try { r = this.D.run(this.p, this.g, this.F, this); } catch (e) { console.error(this.key, e); r = 'Con esos valores el cálculo no se puede hacer. Pulsa Restablecer.'; } if (typeof r === 'string') this.lee.innerHTML = M(r); }
+  ya() { for (const P of Object.values(this.g)) P.limpia(); let r; try { r = this.D.run(this.p, this.g, this.F, this); } catch (e) { console.error(this.key, e); r = 'Con esos valores el cálculo no se puede hacer. Pulsa Restablecer.'; } if (r && r.a !== undefined) { $('.anch', this.host).innerHTML = M(r.a); r = r.l; } if (typeof r === 'string') this.lee.innerHTML = M(r); }
   fin() { this.vivo = false; for (const P of Object.values(this.g)) P.ro.disconnect(); this.D.fin && this.D.fin(this); }
 }
 let VIVOS = [];
@@ -107,14 +110,14 @@ const azar = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), azarN = (a, 
 const sg = x => x < 0 ? `-${Math.abs(x)}` : `+${x}`;
 
 /* ---------- páginas ---------- */
-const PARTES = [['Antes de empezar', 'Lo que necesitas saber de números complejos y para qué sirve todo esto'], ['Funciones y derivadas', 'Qué es una función compleja, cuándo se puede derivar y las funciones elementales'], ['Integración compleja', 'Integrar por un camino, y los teoremas de Cauchy que te ahorran el trabajo'], ['Series de potencias', 'Escribir funciones como sumas infinitas, y saber dónde esas sumas funcionan'], ['Laurent y residuos', 'Qué pasa junto a un punto malo y cómo sacarle provecho para integrar'], ['Mapeo conforme', 'Funciones que deforman el plano sin romper los ángulos'], ['Teoría del potencial', 'Voltajes y campos eléctricos resueltos con funciones complejas']];
+const PARTES = CU.partes || [['Antes de empezar', 'Lo que necesitas saber de números complejos y para qué sirve todo esto'], ['Funciones y derivadas', 'Qué es una función compleja, cuándo se puede derivar y las funciones elementales'], ['Integración compleja', 'Integrar por un camino, y los teoremas de Cauchy que te ahorran el trabajo'], ['Series de potencias', 'Escribir funciones como sumas infinitas, y saber dónde esas sumas funcionan'], ['Laurent y residuos', 'Qué pasa junto a un punto malo y cómo sacarle provecho para integrar'], ['Mapeo conforme', 'Funciones que deforman el plano sin romper los ángulos'], ['Teoría del potencial', 'Voltajes y campos eléctricos resueltos con funciones complejas']];
 function cabeza(cv, f, s, c = [0, 0]) { const P = { W: cv.clientWidth, H: cv.clientHeight }; if (!P.W) return; const r = 1.6, w = Math.ceil(P.W / r), h = Math.ceil(P.H / r); cv.width = w; cv.height = h; const g = cv.getContext('2d'), I = g.createImageData(w, h), k0 = 2 * s / h; for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k += 4) fasePix(I.data, k, f([c[0] + (i - w * .62) * k0, c[1] - (j - h / 2) * k0])); g.putImageData(I, 0, 0); }
 let RH = null;
 function limpiarPag() { VIVOS.forEach(l => l.fin()); VIVOS = []; RH && RH.disconnect(); RH = null; PORT = null; }
 let PORT = null;
 function verCap(c) {
   const i = CAPS.indexOf(c), m = $('main'), F = leer(c.fase[0]).f;
-  m.className = 'cap'; m.innerHTML = `<header class="cab"><canvas aria-hidden="true"></canvas><div class="tit"><p>Capítulo ${i + 1} · ${PARTES[c.parte][0]}</p><h1>${M(c.t)}</h1><p>${M(c.sub)}</p></div><p class="pie">El fondo es el retrato de $f$. Color: el ángulo de $f(z)$. Diapositivas ${c.dia}</p></header><nav class="scroll sec" aria-label="Secciones"></nav><article></article>`.replace(/<p class="pie">.*?<\/p>/, () => `<p class="pie">${M(`Fondo: retrato de fase de $f(z)=${leer(c.fase[0]).tex}$. Diapositivas ${c.dia}`)}</p>`);
+  m.className = 'cap'; m.innerHTML = `<header class="cab"><canvas aria-hidden="true"></canvas><div class="tit"><p>${CU.unidad || 'Capítulo'} ${i + 1} · ${PARTES[c.parte][0]}</p><h1>${M(c.t)}</h1><p>${M(c.sub)}</p></div><p class="pie">El fondo es el retrato de $f$. Color: el ángulo de $f(z)$. Diapositivas ${c.dia}</p></header><nav class="scroll sec" aria-label="Secciones"></nav><article></article>`.replace(/<p class="pie">.*?<\/p>/, () => `<p class="pie">${M(`Fondo: retrato de fase de $f(z)=${leer(c.fase[0]).tex}$${c.dia ? `. Diapositivas ${c.dia}` : ''}`)}</p>`);
   const cv = $('.cab canvas'); PORT = () => cabeza(cv, F, c.fase[1], c.fase[2]); RH = new ResizeObserver(PORT); RH.observe(cv);
   const d = construir(c.h, c), a = $('article'); a.append(...d.childNodes);
   if (c.quiz) { const s = document.createElement('section'); s.className = 'quiz'; s.innerHTML = '<h2>Comprueba si lo entendiste</h2><p class="ld"></p><div></div>'; a.append(s); const pg = MEM.prog[i] || (MEM.prog[i] = {}); const est = () => { $('.ld', s).textContent = pg.q ? `Ya respondiste bien ${Object.keys(pg.q).length} de ${c.quiz.length} preguntas.` : `${c.quiz.length} preguntas. Si fallas, te digo por qué y puedes intentar de nuevo.`; }; est(); quiz($('div', s), c.quiz, (k, ok) => { if (ok) { (pg.q || (pg.q = {}))[k] = 1; est(); guarda(); } }); }
@@ -122,10 +125,11 @@ function verCap(c) {
   const hs = $$('article h2'); $('.sec').innerHTML = hs.map((h, k) => { h.id = 's' + k; return `<button type="button" data-s="s${k}">${h.innerHTML}</button>`; }).join('');
   aplicaModo(); $$('.gen').forEach(practica);
   $$('.lab').forEach((e, k) => { const o = (c.labs || {})[e.dataset.lab]; if (!o || !LABS[o.k]) { e.textContent = 'Falta el laboratorio ' + e.dataset.lab; console.error('lab', c.id, e.dataset.lab); return; } VIVOS.push(new Lab(e, o.k, o, c.id + '/' + e.dataset.lab)); });
-  document.title = 'Análisis complejo'; (MEM.prog[i] || (MEM.prog[i] = {})).v = 1; MEM.ult = c.id; guarda();
+  document.title = TITULO; (MEM.prog[i] || (MEM.prog[i] = {})).v = 1; MEM.ult = c.id; guarda();
 }
 function aplicaModo() { const in_ = MEM.modo === 'intentar'; document.body.classList.toggle('intentar', in_); $$('.modo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === MEM.modo)); $$('.ej').forEach(e => { const L = $$(':scope>ol>li', e); L.forEach((l, k) => l.hidden = in_); const r = $(':scope>.res', e); if (r) r.hidden = in_; $('.pasos', e).hidden = !in_; }); $$('details.si').forEach(d => d.open = false); }
 function verInicio() {
+  if (CU.inicio) { CU.inicio($('main')); document.title = TITULO; return; }
   const m = $('main'); m.className = 'ini'; const visto = CAPS.filter((c, i) => (MEM.prog[i] || {}).q).length;
   m.innerHTML = `<section class="hero"><div class="lienzo"></div><div class="htx"><h1>Análisis complejo, desde cero</h1><p>${M('Arrastra los puntos: los blancos son ceros, los negros son polos. El color de cada punto $z$ es el ángulo de $f(z)$, y las bandas marcan su tamaño.')}</p><output></output></div></section>
   <section class="uso"><h2>Cómo estudiar con esto</h2><ol><li><b>Lee la explicación.</b> Cada capítulo empieza con la idea en palabras normales y después pone la fórmula.</li><li><b>Mueve el laboratorio.</b> Todo se puede arrastrar o cambiar: los números, la función, el camino. Los resultados se calculan de verdad.</li><li><b>Haz los ejemplos.</b> Están los de tus diapositivas, paso a paso. En el modo «Intentar primero» los pasos salen de uno en uno.</li><li><b>Responde los «¿qué pasa si…?»</b> Son las preguntas que obligan a entender en vez de memorizar.</li></ol>${MEM.ult ? `<a class="b" href="#${MEM.ult}">Seguir donde ibas</a>` : `<a class="b" href="#${CAPS[0].id}">Empezar por el capítulo 1</a>`}</section>
@@ -151,12 +155,12 @@ function verTexto(h, labs) { const m = $('main'); m.className = 'cap simple'; m.
 function verErratas() { verTexto(`<h1>Erratas de las diapositivas</h1><p>Mientras preparaba el curso revisé los cálculos del PDF. En estos lugares el resultado o el razonamiento escrito no es correcto, o se presta a confusión. Vale la pena confirmarlos con tu profesor.</p>` + ERRATAS.map(e => `<x-ojo s="${e[0]}">${e[1]}</x-ojo>`).join('')); }
 function ruta() {
   const h = decodeURIComponent(location.hash.slice(1)); if (/^s\d+$/.test(h)) return; limpiarPag(); $('#menu').hidden = true; $('#bmenu').setAttribute('aria-expanded', false); const c = CAPS.find(c => c.id === h);
-  if (c) verCap(c); else if (h === 'examen') verExamen(); else if (h === 'erratas') verErratas(); else if (h === 'formulas') verTexto(FORMULAS); else if (h === 'libre') verTexto(LIBRE.h, LIBRE.labs); else verInicio();
+  if (c) verCap(c); else if (CU.rutas && CU.rutas[h]) CU.rutas[h](); else if (h === 'examen') verExamen(); else if (h === 'erratas') verErratas(); else if (h === 'formulas') verTexto(FORMULAS); else if (h === 'libre') verTexto(LIBRE.h, LIBRE.labs); else verInicio();
   $$('.modo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === MEM.modo)); scrollTo(0, 0); $$('#menu a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + h ? 'page' : 'false'));
 }
 function arranca() {
   for (const c of CAPS) for (const m of c.h.matchAll(/<x-ojo s="([^"]+)">([\s\S]*?)<\/x-ojo>/g)) ERRATAS.push([m[1], m[2]]);
-  leerPaleta(); $('#menu').innerHTML = `<div class="in"><a href="#inicio">Inicio</a>${PARTES.map((p, k) => `<div><b>${p[0]}</b>${CAPS.map((c, i) => c.parte === k ? `<a href="#${c.id}">${i + 1}. ${M(c.t)}</a>` : '').join('')}</div>`).join('')}<div><b>Para repasar</b><a href="#formulas">Formulario</a><a href="#examen">Examen</a><a href="#erratas">Erratas del PDF</a><a href="#libre">Laboratorio libre</a></div></div>`;
+  leerPaleta(); $('#menu').innerHTML = `<div class="in"><a href="#inicio">Inicio</a>${PARTES.map((p, k) => `<div><b>${p[0]}</b>${CAPS.map((c, i) => c.parte === k ? `<a href="#${c.id}">${i + 1}. ${M(c.t)}</a>` : '').join('')}</div>`).join('')}<div><b>${CU.extraT || 'Para repasar'}</b>${(CU.extras || [['formulas', 'Formulario'], ['examen', 'Examen'], ['erratas', 'Erratas del PDF'], ['libre', 'Laboratorio libre']]).map(x => `<a href="#${x[0]}">${x[1]}</a>`).join('')}</div></div>`;
   $('#bmenu').onclick = () => { const m = $('#menu'); m.hidden = !m.hidden; $('#bmenu').setAttribute('aria-expanded', !m.hidden); };
   document.addEventListener('click', e => {
     const a = e.target.closest('#menu a'); if (a) $('#menu').hidden = true;

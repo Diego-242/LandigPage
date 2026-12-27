@@ -1,0 +1,13 @@
+/* piezas propias de la página de integrales */
+.gran{font-size:clamp(22px,4.2vw,40px)!important;min-height:1.7em!important;padding:14px 0 4px!important;font-weight:600}
+.asi .asis{width:100%;max-width:900px}.asis .pre{font-size:clamp(21px,2.6vw,27px);font-weight:650;line-height:1.3;margin:0 0 14px}
+.ops{display:grid;gap:9px}.ops button{text-align:left;min-height:52px;padding:10px 18px;border:2px solid var(--yink);background:none;border-radius:6px;font-size:18px;font-weight:600}.ops button:hover{background:var(--yink);color:light-dark(#fff,#111)}
+.mig{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.mig:empty{display:none}.mig button{border:0;background:light-dark(#0001,#fff2);border-radius:6px;padding:6px 12px;min-height:38px;font-size:15px}.mig button:hover{text-decoration:line-through}
+.met{font-size:19px;margin-bottom:16px}.met .dm{text-align:left}.met .katex-display{text-align:left}.asis .b.sec{color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.anch{margin-top:20px}.hoja{background:var(--bg);border-radius:6px;padding:clamp(16px,2.6vw,30px);box-shadow:0 0 0 1px var(--line)}.hoja h3{margin-bottom:14px}
+.hoja ol{list-style:none;counter-reset:p;margin:0;padding:0}.hoja li{counter-increment:p;position:relative;padding:4px 0 12px 44px;margin:0}.hoja li::before{content:counter(p);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;background:var(--z);color:#fff;font-weight:700;font-size:15px;display:grid;place-items:center}
+.hoja .res{font-size:19px}.hoja table{max-width:640px;margin:8px 0 4px}.hoja+p{margin-top:14px}.hoja .res+p{margin:16px 0 0}
+.saltos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.lista,.filt{min-width:0}.filt .chips{margin-top:8px}.filt .chip{font-size:15px;min-height:40px}
+.ejb{border-top:3px solid var(--z);padding:14px 0 30px}.ejb.hecho{border-color:var(--g)}.ejb header{display:flex;gap:12px;align-items:baseline;color:var(--mute);font-size:15px}.ejb header b{font-size:26px;color:var(--ink)}.mk{color:var(--gt);font-weight:700}.ejb .en{font-size:19px;margin:6px 0 12px}
+.ejb form{display:flex;flex-wrap:wrap;gap:9px}.ejb form input{flex:1 1 190px}.ejb .pr{margin-top:12px}.pis{background:var(--y);color:var(--yink);padding:12px 18px;border-radius:6px}.pis .mz,.pis .mw{color:inherit}
+.pasoapaso{margin:18px 0}

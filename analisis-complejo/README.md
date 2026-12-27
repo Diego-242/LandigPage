@@ -11,6 +11,10 @@ Abre `index.html` en el navegador. No necesita instalación ni internet: las fue
 - Ejemplos de las diapositivas paso a paso, preguntas «¿qué pasa si…?», práctica con números al azar y examen.
 - Formulario, lista de erratas del PDF y laboratorio libre.
 
+## Página de integrales
+
+`integrales.html` es una página aparte, sólo de integrales: 17 lecciones, un resolvedor que redacta la solución paso a paso, 60 ejercicios resueltos, asistente para elegir método, formulario y examen. Usa el mismo motor (`core.js`, `app.js` y los laboratorios) más los archivos de `js/int/` y `css/integrales.css`.
+
 ## Archivos
 
 - `js/core.js`: aritmética compleja, lector de fórmulas, integración numérica y gráficas.
