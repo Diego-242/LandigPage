@@ -1,0 +1,10 @@
+{
+  "name": "Julia y Pluto",
+  "build": { "dockerfile": "Dockerfile" },
+  "postCreateCommand": "julia -e 'import Pkg; Pkg.add(\"Pluto\")'",
+  "postAttachCommand": "bash .devcontainer/pluto.sh",
+  "forwardPorts": [1234],
+  "portsAttributes": {
+    "1234": { "label": "Pluto", "onAutoForward": "openBrowser" }
+  }
+}

@@ -15,6 +15,8 @@ Abre `index.html` en el navegador. No necesita instalación ni internet: las fue
 
 Los capítulos 23 a 28 explican línea por línea cómo grafican los siete cuadernos de Pluto del profesor: el taller de mapeo conforme, los cuatro ejemplos de campos electrostáticos y los dos de mapeo conforme. `julia/mapeo-conforme-resuelto.jl` es el taller de introducción completo; se abre desde Pluto.
 
+Para usar Julia y Pluto sin instalar nada, abre el repositorio en GitHub Codespaces: la carpeta `.devcontainer` instala todo y arranca Pluto en el puerto 1234.
+
 ## Página de integrales
 
 `integrales.html` es una página aparte, sólo de integrales: 17 lecciones, un resolvedor que redacta la solución paso a paso, 60 ejercicios resueltos, asistente para elegir método, formulario y examen. Usa el mismo motor (`core.js`, `app.js` y los laboratorios) más los archivos de `js/int/` y `css/integrales.css`.
