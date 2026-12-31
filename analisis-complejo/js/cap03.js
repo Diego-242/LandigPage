@@ -4,7 +4,7 @@ GEN.derz = () => { const n = azar(2, 4), a = azarN(-3, 3), b = azarN(-4, 4), z =
 GEN.noanal = () => { const a = azarN(-4, 4), b = azarN(-4, 4), q = elige([1, 2]), z = q === 1 ? [a, b] : [a, 0]; return q === 1 ? { q: `¿En qué punto NO es analítica $f(z)=\\dfrac{z^2+1}{z${sg(-a)}${b > 0 ? '-' : '+'}${Math.abs(b) === 1 ? '' : Math.abs(b)}i}$?`, v: z, s: `Falla donde el denominador es 0: $z=${cn(z)}$. Arriba no se cancela.` } : { q: `$f(z)=\\dfrac{5}{(z${sg(-a)})^{${azar(2, 5)}}}$ es analítica en todo el plano menos un punto. ¿Cuál?`, v: z, s: `El denominador se anula en $z=${a}$. El exponente no cambia el lugar, sólo qué tan rápido explota.` }; };
 CAP({
   id: 'derivada', parte: 1, t: 'Función, límite y derivada', sub: 'La derivada compleja es mucho más exigente que la real', dia: '13–22', fase: ['z^2+3z', 4.2, [-1.5, 0]],
-  labs: { ev: { k: 'evaluar' }, ed: { k: 'epsdelta' }, de: { k: 'derivada' } },
+  labs: { ret: { k: 'retrato', v: { f: 'z^2', z: [1, .5] } }, ev: { k: 'evaluar' }, ed: { k: 'epsdelta' }, de: { k: 'derivada' } },
   h: String.raw`
 <x-idea>En la recta sólo puedes acercarte a un punto por la izquierda o por la derecha. En el plano hay infinitas direcciones, y la derivada compleja exige que todas den el mismo resultado.</x-idea>
 <h2>Qué es una función compleja</h2>
@@ -28,6 +28,17 @@ $$w=f(z)=u(x,y)+i\,v(x,y)$$
 <x-r>$f\left(\tfrac12+4i\right)=-5-23i$</x-r></x-ej>
 <x-lab id="ev"></x-lab>
 
+<h2>Cómo leer los gráficos de colores</h2>
+<p>El fondo de cada capítulo y varios laboratorios usan un dibujo de colores. Se llama <b>retrato de fase</b>. No aparece en las diapositivas, así que no necesitas estudiarlo para la prueba, pero sirve para <b>ver</b> ceros y polos de un vistazo.</p>
+<p>En cada punto $z$ se calcula $f(z)$ y se pinta el punto según el <b>ángulo</b> del resultado:</p>
+<table><thead><tr><th>Color</th><th>$f(z)$ apunta a</th></tr></thead><tbody>
+<tr><td>Rojo</td><td>0°: real positivo</td></tr><tr><td>Verde</td><td>90°: hacia $i$</td></tr><tr><td>Celeste</td><td>180°: real negativo</td></tr><tr><td>Morado</td><td>270°: hacia $-i$</td></tr>
+<tr><td>Negro</td><td>$f(z)$ es casi 0, como junto a un cero</td></tr><tr><td>Blanco</td><td>$f(z)$ es enorme, como junto a un polo</td></tr></tbody></table>
+<p>Los <b>anillos</b> son el tamaño: de uno al siguiente, $|f(z)|$ se duplica.</p>
+<x-def t="Cómo distinguir un cero de un polo">Da una vuelta <b>antihoraria</b> alrededor del punto. Si los colores salen rojo, verde, celeste, morado, es un <b>cero</b>. Si salen al revés, es un <b>polo</b>. Las veces que se repite la rueda son el <b>orden</b>.</x-def>
+<x-lab id="ret"></x-lab>
+<x-si q="¿Por qué en $z^2$ cada color sale dos veces?"><p>Porque $z^2$ duplica el ángulo. Al dar una vuelta en $z$, el resultado da dos. Por eso 0 es un cero doble.</p></x-si>
+<x-si q="¿Y si un punto tiene todos los colores amontonados sin fin?"><p>Es una singularidad esencial, como $e^{1/z}$ en 0. Tan cerca como quieras, la función apunta a todos lados y toma casi cualquier valor.</p></x-si>
 <h2>El límite: el juego de ε y δ</h2>
 $$\lim_{z\to z_0}f(z)=L$$
 <p>En palabras: si $z$ se acerca a $z_0$, $f(z)$ se acerca a $L$. La definición formal es un juego entre dos personas:</p>
