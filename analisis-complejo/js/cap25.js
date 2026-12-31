@@ -1,6 +1,5 @@
 'use strict';
-GEN.jsist = () => { const x1 = azar(-3, 0), x2 = x1 + elige([2, 4, 5]), a = azarN(-9, 9) * 5, b = azar(-4, 6) * 10, m = elige([0, 1]); return { q: `Placas en $x_1=${x1}$ y $x_2=${x2}$, a ${a * x1 + b} V y ${a * x2 + b} V. ¿Cuánto da <code>${m ? 'b' : 'a'}</code> en <code>a, b = [x₁ 1; x₂ 1] \\ [φ₁, φ₂]</code>?`, v: m ? b : a, s: `$a=\\frac{\\varphi_2-\\varphi_1}{x_2-x_1}=\\frac{${a * x2 + b}-(${a * x1 + b})}{${x2}-(${x1})}=${a}$ y $b=\\varphi_1-a\\,x_1=${a * x1 + b}-(${a})(${x1})=${b}$.` }; };
-GEN.jlargo = () => { const a = azar(2, 20) * 10, k = azar(1, 10); return { q: `El gradiente es $\\langle ${a},0\\rangle$ y el factor del cuaderno está en ${k}. ¿Cuánto mide la flecha en la gráfica?`, v: a * k / 1000, s: `<code>c = factor/1000</code> $=${k / 1000}$. La flecha mide $${k / 1000}\\cdot${a}=${+(a * k / 1000).toFixed(4)}$ en unidades del eje.` }; };
+GEN.jsist = () => { const x1 = azar(-3, 0), x2 = x1 + elige([2, 4, 5]), a = azarN(-9, 9) * 5, b = azar(-4, 6) * 10, m = elige([0, 1]); return { q: `Placas en $x_1=${x1}$ y $x_2=${x2}$, a ${a * x1 + b} V y ${a * x2 + b} V. Si $\\varphi=ax+b$, ¿cuánto vale $${m ? 'b' : 'a'}$?`, v: m ? b : a, s: `$a=\\frac{\\varphi_2-\\varphi_1}{x_2-x_1}=\\frac{${a * x2 + b}-(${a * x1 + b})}{${x2}-(${x1})}=${a}$ y $b=\\varphi_1-a\\,x_1=${a * x1 + b}-(${a})(${x1})=${b}$.` }; };
 CAP({
   id: 'julia-campo', parte: 7, cu: 'Cuaderno campoelectroestatico-ejemplo1', t: 'Cómo se dibuja un potencial', sub: 'El cuaderno del ejemplo 1: contour, scatter, quiver y surface', fase: ['55z+55', 2.2],
   labs: { jca: { k: 'jcampo' }, jsu: { k: 'jsup', v: { q: 'pla' } } },
@@ -59,11 +58,10 @@ ${JL('Cálculo simbólico', [
             ['diff(real(f(x+im*y)), x)', '$u_x$. Da $a$.'],
             ['diff(imag(f(x+im*y)), y)', '$v_y$. También da $a$. Se cumple la primera ecuación.']])}
 <p>La versión polar es igual, con <code>f(r*exp(im*θ))</code> y derivando respecto a <code>r</code> y <code>θ</code>.</p>
-<x-gen ids="jsist,jlargo"></x-gen>`,
+<x-gen ids="jsist"></x-gen>`,
   quiz: [
-    { q: '¿Qué hace <code>contour(xs, ys, φ)</code>?', o: ['Une los puntos que tienen el mismo valor de $\\varphi$', 'Dibuja una línea por cada columna', 'Dibuja flechas', 'Dibuja la derivada de $\\varphi$'], c: 0, e: 'Son las equipotenciales.', p: 'Piensa en las curvas de nivel de un mapa.' },
-    { q: 'Cambias el factor de 1 a 5. ¿Qué cambia en el problema físico?', o: ['Nada: sólo se dibujan más largas las flechas', 'El campo es 5 veces mayor', 'El voltaje es 5 veces mayor', 'Las placas se alejan'], c: 0, e: 'El factor es sólo de dibujo.', p: '¿El factor aparece en $\\varphi$?' },
-    { q: 'La placa izquierda está a 200 V y la derecha a 0 V. ¿Hacia dónde apuntan las flechas del cuaderno?', o: ['A la izquierda', 'A la derecha', 'Hacia arriba', 'No hay flechas'], c: 0, e: '$\\nabla\\varphi$ apunta a donde sube el voltaje. El campo eléctrico apuntaría a la derecha.', p: 'Dibujan $\\nabla\\varphi$, no $\\vec E$.' },
-    { q: '¿Qué sale si pones $x_1=x_2$?', o: ['<code>SingularException</code>: el sistema no tiene solución única', '$a=0$', '$a=b$', 'Una sola placa a 110 V'], c: 0, e: 'Las dos filas de la matriz quedan iguales.', p: 'Escribe la matriz $\\begin{bmatrix}x_1&1\\\\x_2&1\\end{bmatrix}$.' },
-    { q: 'En $\\Phi=\\varphi+i\\psi$, ¿qué líneas dibuja <code>contour!</code> con <code>linestyle=:dot</code>?', o: ['$\\psi$ constante: líneas de fuerza', '$\\varphi$ constante: equipotenciales', 'El gradiente', 'Los electrodos'], c: 0, e: 'Las punteadas son siempre las de $\\psi$.', p: 'Las equipotenciales van a color.' }]
+    {"q": "La placa izquierda está a 200 V y la derecha a 0 V. ¿Hacia dónde apunta $\\nabla\\varphi$?", "o": ["A la izquierda", "A la derecha", "Hacia arriba", "Es cero"], "c": 0, "e": "$\\nabla\\varphi$ apunta a donde sube el voltaje. El campo eléctrico, $-\\nabla\\varphi$, apunta a la derecha.", "p": "¿Hacia dónde crece el voltaje?"},
+    {"q": "En $\\Phi=\\varphi+i\\psi$, ¿qué son las curvas $\\psi=$ constante?", "o": ["Líneas de fuerza", "Equipotenciales", "Los electrodos", "Curvas donde el campo es cero"], "c": 0, "e": "Siempre cortan a 90° a las equipotenciales, porque $\\Phi$ es analítica.", "p": "Las equipotenciales son $\\varphi=$ constante."},
+    {"q": "Acercas las placas a la mitad de distancia sin cambiar los voltajes. ¿Qué pasa con el campo?", "o": ["Se duplica", "Queda igual", "Baja a la mitad", "Se cuadruplica"], "c": 0, "e": "$a=\\frac{\\varphi_2-\\varphi_1}{x_2-x_1}$: la mitad de distancia, el doble de campo.", "p": "Escribe la fórmula de $a$."},
+    {"q": "¿Por qué no hay solución con $x_1=x_2$ y voltajes distintos?", "o": ["Un mismo punto no puede tener dos voltajes", "Porque $a=0$", "Porque $b=0$", "Sí la hay: el promedio"], "c": 0, "e": "El sistema pide que $ax_1+b$ sea igual a dos números distintos. Físicamente es un cortocircuito.", "p": "Escribe las dos ecuaciones con el mismo $x$."}]
 });

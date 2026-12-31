@@ -1,6 +1,6 @@
 'use strict';
 GEN.jang = () => { const [t, w] = elige([['0', 0], ['\\frac12', 0], ['i', 90], ['-i', -90], ['\\frac i2', 2 * Math.atan(.5) * 180 / PI], ['\\frac i3', 2 * Math.atan(1 / 3) * 180 / PI]]), V = azar(1, 6) * 500; return { q: `Placas semicirculares: $-${V}$ V abajo y $${V}$ V arriba. ¿Cuánto vale $\\varphi$ en $z=${t}$?`, v: V * w / 90, s: `$w=\\frac{1+z}{1-z}$ tiene ángulo $${num(w, 2)}°$. El voltaje es proporcional al ángulo y llega a $${V}$ en 90°: $\\varphi=${V}\\cdot\\frac{${num(w, 2)}}{90}=${num(V * w / 90, 2)}$ V.` }; };
-GEN.jbeta = () => { const p = azar(-6, 0) * 500, q = p + azar(1, 8) * 1000; return { q: `En el ejemplo 2 pones $P_1=${p}$ y $P_2=${q}$ con $\\alpha=\\pi$. ¿Cuánto vale <code>b</code>?`, v: (q - p) / PI, s: `$b=\\frac{P_2-P_1}\\alpha=\\frac{${q}-(${p})}\\pi=${num((q - p) / PI, 2)}$.` }; };
+GEN.jbeta = () => { const p = azar(-6, 0) * 500, q = p + azar(1, 8) * 1000; return { q: `En el ejemplo 2 pones $P_1=${p}$ y $P_2=${q}$ con $\\alpha=\\pi$. En $\\varphi=a+b\\Arg w$, ¿cuánto vale $b$?`, v: (q - p) / PI, s: `$b=\\frac{P_2-P_1}\\alpha=\\frac{${q}-(${p})}\\pi=${num((q - p) / PI, 2)}$.` }; };
 CAP({
   id: 'julia-mapeo-2', parte: 7, cu: 'Cuaderno mapeoconforme-ejemplo2', t: 'Mapeo conforme, ejemplo 2', sub: 'Las placas semicirculares, una plantilla para tu propio mapeo y la chuleta final', fase: ['(1+z)/(1-z)', 1.8],
   labs: { jm2: { k: 'jm2' }, jss: { k: 'jsup', v: { q: 'sem' } } },
@@ -70,9 +70,8 @@ ${JL('Plantilla completa', [
 <tr><td>La gráfica sale vacía</td><td>Todo quedó en <code>NaN</code>: revisa el recorte</td></tr></tbody></table>
 <x-gen ids="jang,jbeta"></x-gen>`,
   quiz: [
-    { q: '¿Por qué hay que dejar $\\alpha=\\pi$ en este cuaderno?', o: ['Porque el mapeo siempre abre las placas a ese ángulo', 'Porque Julia trabaja en radianes', 'Porque el círculo mide $2\\pi$', 'Para que las líneas salgan suaves'], c: 0, e: 'El sistema tiene que usar el ángulo que de verdad hay en $w$.', p: '¿Dónde caen $i$ y $-i$?' },
-    { q: 'En $z=0$, ¿cuánto vale $\\varphi$ con placas a $-3000$ y $3000$ V?', o: ['$0$ V', '$3000$ V', '$1909.9$ V', '$-3000$ V'], c: 0, e: '$w=1$, con ángulo 0. Es el promedio de los dos voltajes.', p: 'Calcula $w(0)$ y su ángulo.' },
-    { q: 'La barra de color de tu gráfica va de $-6000$ a $6000$ V, pero las placas están a $\\pm3000$. ¿Qué revisas?', o: ['Que el sistema use el ángulo o radio correcto', 'El número de niveles', 'El factor de las flechas', 'El tamaño de la figura'], c: 0, e: 'El potencial nunca puede pasar de los valores del borde (principio del máximo). Si pasa, la fórmula está mal.', p: 'Un potencial interior no puede superar al del borde.' },
-    { q: 'En la plantilla, ¿qué cambias para otra región?', o: ['<code>w</code>, <code>Φ</code> y <code>dentro</code>', 'Sólo <code>levels</code>', 'Sólo <code>xs</code>', '<code>contour</code> por <code>surface</code>'], c: 0, e: 'El mapeo, la solución en $w$ y la condición de pertenencia.', p: 'Son los pasos 1, 2 y 3.' },
-    { q: 'Una línea de fuerza del disco tiene centro en $x_0=\\frac54$. ¿Su radio?', o: ['$0.75$', '$0.25$', '$1.25$', '$1.60$'], c: 0, e: '$\\sqrt{\\frac{25}{16}-1}=\\frac34$.', p: '$R=\\sqrt{x_0^2-1}$.' }]
+    {"q": "¿Qué ángulo forman las dos placas en el plano $w$?", "o": ["$\\pi$", "$\\frac\\pi2$", "$2\\pi$", "Depende del voltaje"], "c": 0, "e": "$i\\mapsto i$ y $-i\\mapsto-i$: una queda hacia arriba y la otra hacia abajo.", "p": "¿Dónde caen $i$ y $-i$?"},
+    {"q": "En $z=0$, ¿cuánto vale $\\varphi$ con placas a $-3000$ y $3000$ V?", "o": ["$0$ V", "$3000$ V", "$1909.9$ V", "$-3000$ V"], "c": 0, "e": "$w=1$, con ángulo 0. Es el promedio de los dos voltajes.", "p": "Calcula $w(0)$ y su ángulo."},
+    {"q": "Tu solución da 6000 V en un punto interior, pero las placas están a $\\pm3000$ V. ¿Qué concluyes?", "o": ["La fórmula está mal", "Es normal cerca de $z=1$", "Falta el campo eléctrico", "El mapeo no es conforme"], "c": 0, "e": "Principio del máximo: adentro nunca se pasa de los valores del borde.", "p": "Un potencial interior no puede superar al del borde."},
+    {"q": "Una línea de fuerza del disco tiene centro en $x_0=\\frac54$. ¿Su radio?", "o": ["$0.75$", "$0.25$", "$1.25$", "$1.60$"], "c": 0, "e": "$\\sqrt{\\frac{25}{16}-1}=\\frac34$.", "p": "$R=\\sqrt{x_0^2-1}$."}]
 });
